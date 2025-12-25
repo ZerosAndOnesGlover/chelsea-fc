@@ -1,0 +1,289 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chelsea FC Reloaded design system */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 220 100% 29%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 220 100% 29%;
+
+    --radius: 0.75rem;
+
+    /* Chelsea FC colors */
+    --chelsea-blue: 220 100% 29%;
+    --chelsea-light-blue: 220 100% 94%;
+    --chelsea-dark-blue: 220 100% 20%;
+    
+    /* Status colors */
+    --success: 120 60% 50%;
+    --warning: 38 92% 50%;
+    --info: 221 83% 53%;
+    
+    /* Analytics colors */
+    --chart-1: 220 100% 29%;
+    --chart-2: 221 83% 53%;
+    --chart-3: 262 83% 58%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 340 82% 52%;
+    
+    /* Birthday theme */
+    --birthday-gradient-from: 220 100% 70%;
+    --birthday-gradient-to: 262 83% 58%;
+    
+    /* Glass morphism */
+    --glass-bg: 255 255 255 / 0.1;
+    --glass-border: 255 255 255 / 0.2;
+    
+    /* Sidebar variables */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 220 100% 29%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14.3% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 220 100% 29%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 220 100% 45%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 220 100% 45%;
+    
+    --chelsea-blue: 220 100% 45%;
+    --chelsea-light-blue: 220 100% 15%;
+    --chelsea-dark-blue: 220 100% 60%;
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 220 100% 45%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 220 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Chelsea FC themed buttons */
+  .btn-chelsea {
+    @apply bg-[hsl(var(--chelsea-blue))] text-white hover:bg-[hsl(var(--chelsea-dark-blue))] transition-all duration-200;
+  }
+  
+  .btn-chelsea-light {
+    @apply bg-[hsl(var(--chelsea-light-blue))] text-[hsl(var(--chelsea-blue))] hover:bg-[hsl(var(--chelsea-light-blue))]/80 transition-all duration-200;
+  }
+  
+  /* Birthday themed elements */
+  .birthday-gradient {
+    background: linear-gradient(135deg, hsl(var(--birthday-gradient-from)), hsl(var(--birthday-gradient-to)));
+  }
+  
+  .birthday-card {
+    @apply bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200;
+  }
+  
+  .birthday-today {
+    @apply bg-gradient-to-r from-blue-100 to-indigo-100 border-blue-300 shadow-lg;
+  }
+  
+  /* Glass morphism effects */
+  .glass {
+    background: rgba(var(--glass-bg));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--glass-border));
+  }
+  
+  /* Card animations */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  /* Status indicators */
+  .status-admin {
+    @apply bg-blue-100 text-blue-700 border border-blue-200;
+  }
+  
+  .status-manager {
+    @apply bg-indigo-100 text-indigo-700 border border-indigo-200;
+  }
+  
+  .status-guest {
+    @apply bg-yellow-100 text-yellow-700 border border-yellow-200;
+  }
+  
+  /* Analytics chart styling */
+  .chart-container {
+    @apply bg-white rounded-lg shadow-sm border p-6;
+  }
+  
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+  
+  /* Pulse animation for notifications */
+  .pulse-notification {
+    animation: pulse-notification 2s infinite;
+  }
+  
+  @keyframes pulse-notification {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+  
+  /* Form enhancements */
+  .form-input {
+    @apply w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[hsl(var(--chelsea-blue))] focus:border-transparent transition-all duration-200;
+  }
+  
+  .form-select {
+    @apply w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[hsl(var(--chelsea-blue))] focus:border-transparent bg-white transition-all duration-200;
+  }
+  
+  /* Month calendar styles */
+  .month-container {
+    @apply flex-shrink-0 w-80 p-4 bg-white rounded-lg shadow-sm border;
+  }
+  
+  .month-header {
+    @apply text-xl font-bold text-center mb-4 text-[hsl(var(--chelsea-blue))];
+  }
+  
+  .birthday-item {
+    @apply p-3 mb-2 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors;
+  }
+}
+
+@layer utilities {
+  /* Text gradient utilities */
+  .text-gradient {
+    @apply bg-gradient-to-r from-[hsl(var(--chelsea-blue))] to-blue-600 bg-clip-text text-transparent;
+  }
+  
+  .text-birthday-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  /* Animation utilities */
+  .animate-slide-in-up {
+    animation: slide-in-up 0.3s ease-out;
+  }
+  
+  @keyframes slide-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+  
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Shadow utilities */
+  .shadow-chelsea {
+    box-shadow: 0 4px 20px hsla(var(--chelsea-blue), 0.3);
+  }
+  
+  .shadow-birthday {
+    box-shadow: 0 4px 20px hsla(var(--birthday-gradient-from), 0.3);
+  }
+}
